@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eilumi AI - AI-Generated Music for Content Creators</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Global Styles */
+        :root {
+            --bg-color: #FAFAFA;
+            --text-color: #2C2C2C;
+            --accent-blue: #4EA8DE;
+            --accent-purple: #A88BEB;
+            --neutral-light: #F7F8FA;
+            --transition: all 0.3s ease-in-out;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 60px 0;
+        }
+        
+        h1, h2, h3, h4 {
+            font-weight: 600;
+            line-height: 1.2;
+        }
+        
+        h1 {
+            font-size: clamp(2rem, 5vw, 2.8rem);
+        }
+        
+        h2 {
+            font-size: clamp(1.8rem, 4vw, 2.4rem);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        p {
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 24px;
+            border-radius: 24px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+        
+        .btn-primary {
+            background-color: transparent;
+            color: var(--accent-blue);
+            border: 1.5px solid var(--accent-blue);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--accent-blue);
+            color: white;
+            box-shadow: 0 0 10px rgba(78, 168, 222, 0.3);
+        }
+        
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px 0;
+            background-color: rgba(247, 248, 250, 0.98);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+        
+        .logo-icon {
+            display: inline-block;
+            width: 26px;
+            height: 26px;
+            margin-right: 8px;
+            background: linear-gradient(135deg, #4EA8DE, #A88BEB);
+            border-radius: 5px;
+            position: relative;
+        }
+        
+        .logo-icon::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 14px;
+            height: 14px;
+            background: radial-gradient(circle, white 30%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0.8;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+        
+        .nav-links li {
+            margin-left: 20px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            padding: 3px 0;
+        }
+        
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background-color: var(--accent-blue);
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .nav-cta .btn {
+            padding: 8px 18px;
+            margin-left: 15px;
+        }
+        
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 120px 0 80px;
+            background: linear-gradient(135deg, rgba(247, 248, 250, 0.9), rgba(247, 248, 250, 0.9));
+        }
+        
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .hero-content h1 {
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #2C2C2C, #4EA8DE);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .hero-content p {
+            font-size: 1.05rem;
+            margin-bottom: 25px;
+            color: #555;
+        }
+        
+        .hero-image {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        .studio-placeholder {
+            width: 63%;
+            object-fit: cover;
+
+            
+            background: linear-gradient(-45deg, #2C2C2C, #4EA8DE, #A88BEB);
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 500;
+        }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Why It Matters Section */
+        .why-matters {
+            background-color: white;
+        }
+        
+        .quote {
+            font-size: clamp(1.3rem, 3vw, 1.6rem);
+            font-weight: 600;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            color: var(--accent-purple);
+            position: relative;
+            padding: 0 15px;
+        }
+        
+        .quote::before, .quote::after {
+            content: '"';
+            font-size: 2rem;
+            color: rgba(168, 139, 235, 0.2);
+            position: absolute;
+        }
+        
+        .quote::before {
+            top: -15px;
+            left: 0;
+        }
+        
+        .quote::after {
+            bottom: -30px;
+            right: 0;
+        }
+        
+        /* Solution Section */
+        .solution {
+            background-color: var(--neutral-light);
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .feature-card {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+            transition: var(--transition);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .feature-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            color: white;
+            font-size: 1.3rem;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+        
+        /* How It Works Section */
+        .how-it-works {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 30px 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background-color: rgba(78, 168, 222, 0.15);
+            top: 0;
+            bottom: 0;
+            left: 20px;
+        }
+        
+        .timeline-step {
+            padding: 0 0 30px 50px;
+            position: relative;
+            margin-bottom: 10px;
+        }
+        
+        .timeline-content {
+            padding: 18px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+        
+        .timeline-number {
+            position: absolute;
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+            left: 4px;
+            top: 0;
+            z-index: 1;
+        }
+        
+        .timeline-content h3 {
+            margin-bottom: 8px;
+            color: var(--accent-blue);
+            font-size: 1.1rem;
+        }
+        
+        .timeline-content p {
+            font-size: 0.95rem;
+        }
+        
+        /* Demo Section */
+        .demo {
+            background-color: #2C2C2C;
+            color: white;
+        }
+        
+        .demo h2 {
+            color: white;
+        }
+        
+        .audio-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .audio-card {
+            background-color: rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 18px;
+            transition: var(--transition);
+        }
+        
+        .audio-card:hover {
+            background-color: rgba(255, 255, 255, 0.12);
+        }
+        
+        .waveform {
+            width: 100%;
+            height: 70px;
+            background-color: rgba(255, 255, 255, 0.08);
+            border-radius: 4px;
+            margin-bottom: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .waveform::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--accent-blue);
+            transform: translateY(-50%);
+        }
+        
+        .waveform::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(78, 168, 222, 0.2), transparent);
+            animation: waveform 2s infinite linear;
+        }
+        
+        @keyframes waveform {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .audio-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .play-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: var(--accent-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.8rem;
+        }
+        
+        .play-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 12px rgba(78, 168, 222, 0.4);
+        }
+        
+        /* Request Access Section */
+        .request-access {
+            text-align: center;
+            background-color: white;
+        }
+        
+        .access-form {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            position: relative;
+            margin-bottom: 25px;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1.5px solid #ddd;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+        
+        .form-group input:focus {
+            border-color: var(--accent-blue);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(78, 168, 222, 0.15);
+        }
+        
+        .form-group label {
+            position: absolute;
+            left: 12px;
+            top: 12px;
+            color: #777;
+            transition: var(--transition);
+            pointer-events: none;
+            background-color: white;
+            padding: 0 5px;
+            font-size: 0.9rem;
+        }
+        
+        .form-group input:focus + label,
+        .form-group input:not(:placeholder-shown) + label {
+            top: -10px;
+            font-size: 0.75rem;
+            color: var(--accent-blue);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--neutral-light);
+            padding: 50px 0 25px;
+        }
+        
+        .footer-top {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .footer-top h3 {
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            color: var(--accent-purple);
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            list-style: none;
+            margin-bottom: 25px;
+        }
+        
+        .footer-links li {
+            margin: 0 12px;
+        }
+        
+        .footer-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-blue);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid #eee;
+            color: #777;
+            font-size: 0.85rem;
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 992px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .hero-content {
+                text-align: center;
+            }
+            
+            .hero-image {
+                max-width: 600px;
+                margin: 0 auto;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+            }
+            
+            .nav-links a {
+                display: block;
+                padding: 8px 0;
+            }
+            
+            .nav-cta {
+                margin-left: 0;
+                margin-top: 15px;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            section {
+                padding: 50px 0;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            h2 {
+                font-size: 1.6rem;
+                margin-bottom: 25px;
+            }
+            
+            .hero {
+                padding: 100px 0 60px;
+            }
+            
+            .hero-content p {
+                font-size: 1rem;
+            }
+            
+            .timeline::before {
+                left: 15px;
+            }
+            
+            .timeline-step {
+                padding-left: 40px;
+            }
+            
+            .timeline-number {
+                width: 28px;
+                height: 28px;
+                font-size: 0.8rem;
+                left: 1px;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .footer-links li {
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <span class="logo-icon"></span>
+                Eilumi AI
+            </a>
+            
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#why">Why It Matters</a></li>
+                    <li><a href="#solution">Our Solution</a></li>
+                    <li><a href="#how">How It Works</a></li>
+                    <li><a href="#demo">Demo</a></li>
+                    <li class="nav-cta"><a href="#access" class="btn btn-primary">Request Access</a></li>
+                </ul>
+            </nav>
+            
+            <div class="hamburger">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 12H21" stroke="#2C2C2C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M3 6H21" stroke="#2C2C2C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M3 18H21" stroke="#2C2C2C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <h1>Stop the Scroll — Add Music That Hooks in 3 Seconds</h1>
+                <p>Meet Eilumi AI — your shortcut to creating trending, high-impact background music for TikTok, Reels, and Shorts. No copyright risk. No generic sounds. Just fresh, creator-owned tracks in seconds.</p>
+                <a href="#access" class="btn btn-primary">🎧 Early Access</a>
+            </div>
+            <div class="hero-image">
+                <div class="studio-placeholder">
+                    <img src="studio2.png">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Why It Matters Section -->
+    <section id="why" class="why-matters">
+        <div class="container">
+            <h2>Why It Matters</h2>
+            <p class="quote">"Generic stock music isn't cutting it anymore."</p>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto;">In today's content race, you've got just 3 seconds to make an impression. Generic stock music sounds overused and uninspired. Creators need audio that actually grabs — without legal headaches.</p>
+        </div>
+    </section>
+    
+    <!-- Solution Section -->
+    <section id="solution" class="solution">
+        <div class="container">
+            <h2>Our Solution</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 40px;">That's why we built Eilumi — an AI-powered music generator for short-form creators. It crafts scroll-stopping tracks that sound like trending sounds — but are fully owned by you. No copyright strikes. No repetition. Just fresh sound.</p>
+            
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">🎵</div>
+                    <h3>Trend-Responsive</h3>
+                    <p>Our AI analyzes viral patterns to create music that fits current trends while remaining original.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Lightning Fast</h3>
+                    <p>Generate unique tracks in seconds, not hours. Perfect for creators on tight deadlines.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Copyright Safe</h3>
+                    <p>Every track is 100% yours. Monetize freely without worrying about claims or strikes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- How It Works Section -->
+    <section id="how" class="how-it-works">
+        <div class="container">
+            <h2>How It Works</h2>
+            
+            <div class="timeline">
+                <div class="timeline-step">
+                    <div class="timeline-number">1</div>
+                    <div class="timeline-content">
+                        <h3>Chat-Based Creation</h3>
+                        <p>Prompt like "lo-fi background for study vlog." No music skill needed.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-step">
+                    <div class="timeline-number">2</div>
+                    <div class="timeline-content">
+                        <h3>AI Track Generation</h3>
+                        <p>Built from 2,000+ royalty-free references. Sounds premium, unique.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-step">
+                    <div class="timeline-number">3</div>
+                    <div class="timeline-content">
+                        <h3>TrendScope Analysis</h3>
+                        <p>Smart match with what's going viral on TikTok, Reels, Shorts.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-step">
+                    <div class="timeline-number">4</div>
+                    <div class="timeline-content">
+                        <h3>Complete Ownership</h3>
+                        <p>Every track is licensed to you. Monetize freely.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-step">
+                    <div class="timeline-number">5</div>
+                    <div class="timeline-content">
+                        <h3>Platform Optimization</h3>
+                        <p>Music formatted and timed for short-form platforms.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <p style="text-align: center; font-style: italic; margin-top: 30px; font-size: 0.95rem;">Built by real creators — not just engineers.</p>
+        </div>
+    </section>
+    
+    <!-- Demo Section -->
+    <section id="demo" class="demo">
+        <div class="container">
+            <h2>Try A Demo</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 40px; color: rgba(255, 255, 255, 0.8);">Curious how it sounds? Try simple prompt-based generation and preview tracks in real-time.</p>
+            
+            <div class="audio-cards">
+                <div class="audio-card">
+                    <div class="waveform"></div>
+                    <div class="audio-info">
+                        <div>
+                            <h4 style="color: white; margin-bottom: 5px;">Chill Lofi Vibes</h4>
+                            <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.85rem;">Perfect for study/work content</p>
+                        </div>
+                        <div class="play-btn">
+                            ▶
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="audio-card">
+                    <div class="waveform"></div>
+                    <div class="audio-info">
+                        <div>
+                            <h4 style="color: white; margin-bottom: 5px;">Hype EDM Drop</h4>
+                            <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.85rem;">For workout/energy content</p>
+                        </div>
+                        <div class="play-btn">
+                            ▶
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="audio-card">
+                    <div class="waveform"></div>
+                    <div class="audio-info">
+                        <div>
+                            <h4 style="color: white; margin-bottom: 5px;">Cinematic Trailer</h4>
+                            <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.85rem;">Epic sound for dramatic content</p>
+                        </div>
+                        <div class="play-btn">
+                            ▶
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Request Access Section -->
+    <section id="access" class="request-access">
+        <div class="container">
+            <h2>Request Access</h2>
+            <p style="max-width: 600px; margin: 0 auto 30px;">Be among the first to try Eilumi AI before it launches in 2025. Join 7,340+ creators already onboard. Limited spots available.</p>
+            
+            <div class="access-form">
+                <form>
+                    <div class="form-group">
+                        <input type="email" id="email" placeholder=" " required>
+                        <label for="email">Your Email Address</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Request Access</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <h3>CREATE MUSIC. SHINE. REPEAT.</h3>
+            </div>
+            
+            <ul class="footer-links">
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms of Service</a></li>
+                <li><a href="#">Contact</a></li>
+                <li><a href="#">Support</a></li>
+            </ul>
+            
+            <div class="footer-bottom">
+                <p>© 2025 Eilumi AI. All rights reserved.</p>
+                <p style="font-size: 0.8rem; margin-top: 8px;">• Ethically trained AI • Built by creators</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        
+        hamburger.addEventListener('click', () => {
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    navLinks.style.display = 'none';
+                }
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Add scroll animation classes
+        window.addEventListener('scroll', function() {
+            // This would be enhanced with IntersectionObserver in production
+        });
+    </script>
+</body>
+</html>
